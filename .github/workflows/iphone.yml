@@ -1,0 +1,14 @@
+name: App do iPhone
+on: {workflow_dispatch: {}, push: {branches: [main]}}
+permissions: {contents: read}
+jobs:
+  ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && node offline.mjs
+      - run: brew install xcodegen && cd ios && xcodegen
+      - run: xcodebuild -project ios/Moveis.xcodeproj -scheme Moveis -sdk iphoneos -configuration Release -derivedDataPath saida CODE_SIGNING_ALLOWED=NO build
+      - run: mkdir Payload && cp -r saida/Build/Products/Release-iphoneos/Moveis.app Payload/ && zip -qr Moveis.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: {name: Moveis, path: Moveis.ipa}

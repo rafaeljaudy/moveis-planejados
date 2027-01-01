@@ -1,0 +1,17 @@
+name: Moveis
+options: {bundleIdPrefix: br.rafaeljaudy, deploymentTarget: {iOS: "17.0"}}
+targets:
+  Moveis:
+    type: application
+    platform: iOS
+    sources: [Fontes, {path: Recursos, buildPhase: resources}]
+    settings: {PRODUCT_BUNDLE_IDENTIFIER: br.rafaeljaudy.moveis, TARGETED_DEVICE_FAMILY: "1,2", SWIFT_VERSION: "5.0", MARKETING_VERSION: "0.1", CURRENT_PROJECT_VERSION: "1"}
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Móveis
+        NSCameraUsageDescription: A câmera e o LiDAR medem o cômodo para montar os móveis.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]

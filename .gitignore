@@ -1,0 +1,7 @@
+node_modules
+saida
+.m.js
+.o.js
+ios/Recursos
+ios/Info.plist
+*.xcodeproj
