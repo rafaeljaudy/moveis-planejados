@@ -1,6 +1,7 @@
 import SwiftUI
 import RoomPlan
 import WebKit
+import simd
 
 @main
 struct MoveisApp: App {
@@ -41,17 +42,22 @@ final class Ponte: NSObject, ObservableObject, WKScriptMessageHandler {
     /// Formato cru, em metros. A conta de paredes, janelas e aparelhos fica no editor.
     static func exportar(_ s: CapturedRoom) -> [String: Any] {
         func item(_ d: simd_float3, _ t: simd_float4x4, _ tipo: String) -> [String: Any] {
-            let c = [t.columns.0, t.columns.1, t.columns.2, t.columns.3]
-            return ["tipo": tipo,
-                    "d": [Double(d.x), Double(d.y), Double(d.z)],
-                    "t": c.flatMap { [Double($0.x), Double($0.y), Double($0.z), Double($0.w)] }]
+            let dim: [Double] = [Double(d.x), Double(d.y), Double(d.z)]
+            var m: [Double] = []
+            for c in [t.columns.0, t.columns.1, t.columns.2, t.columns.3] {
+                m.append(Double(c.x)); m.append(Double(c.y)); m.append(Double(c.z)); m.append(Double(c.w))
+            }
+            return ["tipo": tipo, "d": dim, "t": m]
         }
-        return ["versao": 1,
-                "paredes": s.walls.map { item($0.dimensions, $0.transform, "parede") },
-                "vaos": s.windows.map { item($0.dimensions, $0.transform, "janela") }
-                    + s.doors.map { item($0.dimensions, $0.transform, "porta") }
-                    + s.openings.map { item($0.dimensions, $0.transform, "abertura") },
-                "objetos": s.objects.map { item($0.dimensions, $0.transform, String(describing: $0.category)) }]
+        var paredes: [[String: Any]] = []
+        for w in s.walls { paredes.append(item(w.dimensions, w.transform, "parede")) }
+        var vaos: [[String: Any]] = []
+        for w in s.windows { vaos.append(item(w.dimensions, w.transform, "janela")) }
+        for w in s.doors { vaos.append(item(w.dimensions, w.transform, "porta")) }
+        for w in s.openings { vaos.append(item(w.dimensions, w.transform, "abertura")) }
+        var objetos: [[String: Any]] = []
+        for o in s.objects { objetos.append(item(o.dimensions, o.transform, String(describing: o.category))) }
+        return ["versao": 1, "paredes": paredes, "vaos": vaos, "objetos": objetos]
     }
 
     private func compartilhar(nome: String, dados: Data) {
