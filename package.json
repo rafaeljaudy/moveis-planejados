@@ -1,0 +1,1 @@
+{"name":"moveis","private":true,"type":"module","dependencies":{"esbuild":"0.25.0","jspdf":"2.5.1","three":"0.170.0"}}
