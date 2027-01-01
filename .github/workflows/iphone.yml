@@ -1,6 +1,6 @@
 name: App do iPhone
 on: {workflow_dispatch: {}, push: {branches: [main]}}
-permissions: {contents: read}
+permissions: {contents: write}
 jobs:
   ipa:
     runs-on: macos-15
@@ -12,3 +12,8 @@ jobs:
       - run: mkdir Payload && cp -r saida/Build/Products/Release-iphoneos/Moveis.app Payload/ && zip -qr Moveis.ipa Payload
       - uses: actions/upload-artifact@v4
         with: {name: Moveis, path: Moveis.ipa}
+      - name: Publicar na aba Releases
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh release delete ipa-atual --yes --cleanup-tag || true
+          gh release create ipa-atual Moveis.ipa --title "Moveis.ipa (ultima compilacao)" --notes "IPA sem assinatura, para instalar com o Sideloadly." --target "$GITHUB_SHA"
