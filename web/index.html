@@ -51,6 +51,24 @@ svg{display:block;width:100%;height:auto}.ch{margin-bottom:14px}.ch p{margin:0 0
 </style>
 <section id="painel"><nav role="tablist"><button role="tab" data-a="comodo">Cômodo</button><button role="tab" data-a="moveis">Móveis</button><button role="tab" data-a="visual">Visual</button><button role="tab" data-a="corte">Corte</button></nav><div id="corpo" tabindex="-1"></div></section></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style id="tema">
+/* Tema A: preto e verde (aprovado pelo Rafael em 02/01/2027) */
+:root{--bg:#08090B;--card:#15171C;--line:#23262D;--ac:#34D399;--ok:#6EE7A0}
+body{background:#08090B}
+.b.p,#fer button[aria-pressed=true],#elev button[aria-pressed=true]{background:#34D399!important;color:#04130B!important}
+.b{background:#15171C;border:1px solid #23262D;border-radius:999px}
+#top>div:first-child{background:linear-gradient(160deg,#0F1712,#123B27)!important;border:1px solid #23262D;border-radius:20px;padding:12px 16px}
+h1{font-weight:300!important;font-size:22px!important;letter-spacing:-.01em}
+#stat{color:#6EE7A0!important;font-size:13px!important}#stat.r{color:#ffb39f!important}
+#fer button,#fer label,#undo{background:#0B0C0Eee!important;border:1px solid #23262D;border-radius:999px!important}
+#fer{padding-bottom:34px!important}
+#painel{border-radius:26px 26px 0 0;margin-top:-22px;position:relative;background:#08090B}
+nav{margin:12px 14px 0;border:1px solid #23262D;border-radius:999px;background:#15171C;padding:4px;gap:4px}
+nav button{min-height:42px;border-radius:999px}nav button[aria-selected=true]{background:#34D399;color:#04130B;box-shadow:none}
+#corpo h2{font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8b8f98}
+textarea,.f input,.f select,.av li{border-radius:16px!important}
+#elev button{border-radius:12px!important;background:#15171C!important;border:1px solid #23262D}#elev button[aria-pressed=true]{border-color:#34D399}
+</style>
 <script type="module">
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
